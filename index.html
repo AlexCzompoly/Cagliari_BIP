@@ -603,7 +603,7 @@
       <p class="giveaway-sub">Answer one question about our sustainability story and you're in the draw for a farm visit at Argiolas milk supplier.</p>
       <div class="giveaway-question">
         <p>Your question</p>
-        <strong>What by-product from our wastewater plant is returned to the land as fertilizer?</strong>
+        <strong>What cheese do we make of the waste water?</strong>
       </div>
       <form onsubmit="handleGiveaway(event)">
         <input type="email" placeholder="Your email address" required
@@ -636,7 +636,7 @@
       e.preventDefault();
       const answer = document.getElementById('giveaway-answer').value.trim().toLowerCase();
       const msg = document.getElementById('giveaway-msg');
-      const accepted = ['sludge', 'fango', 'mud', 'biological sludge'];
+      const accepted = ['ricotta'];
       if (accepted.some(a => answer.includes(a))) {
         msg.style.display = 'block';
         msg.style.color = '#c4cb82';
