@@ -606,10 +606,16 @@
         <strong>What by-product from our wastewater plant is returned to the land as fertilizer?</strong>
       </div>
       <form onsubmit="handleGiveaway(event)">
-        <input type="email" placeholder="Your email address" required />
-        <input type="text" id="giveaway-answer" placeholder="Your answer…" required />
+        <input type="email" placeholder="Your email address" required
+          oninvalid="this.setCustomValidity(this.value === '' ? 'Please enter your email address.' : 'Please enter a valid email address.')"
+          oninput="this.setCustomValidity('')" />
+        <input type="text" id="giveaway-answer" placeholder="Your answer…" required
+          oninvalid="this.setCustomValidity('Please enter your answer.')"
+          oninput="this.setCustomValidity('')" />
         <label class="giveaway-check">
-          <input type="checkbox" required />I agree to the <a href="#" style="white-space:nowrap;">Privacy Policy</a> and consent to being contacted about this giveaway.
+          <input type="checkbox" required
+            oninvalid="this.setCustomValidity('Please agree to the Privacy Policy to continue.')"
+            onchange="this.setCustomValidity('')" />I agree to the <a href="#" style="white-space:nowrap;">Privacy Policy</a> and consent to being contacted about this giveaway.
         </label>
         <button type="submit" class="giveaway-submit">Enter the Giveaway</button>
       </form>
